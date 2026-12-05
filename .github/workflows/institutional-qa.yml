@@ -40,7 +40,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          expected_qa_blob="c5ee6c9b819b58c5acfd7477e5d95a658717d7f0"
+          expected_qa_blob="c9a84f875d63d2f474c6dfe36e98cd4536fbae56"
           expected_test_blob="7d285d0cfd2f0c8af125f7ff4ba3dd024ba0e0e0"
 
           if ! actual_qa_blob="$(git rev-parse 'HEAD:scripts/qa.js' 2>/dev/null)"; then
@@ -197,3 +197,6 @@ jobs:
             tests/figure-metadata-tables.test.js \
             tests/qa-ordering.test.js \
             tests/reader-output-freshness.test.js
+
+      - name: Verify records desk and PDF integrity
+        run: node --test tests/records-desk.test.js

@@ -244,6 +244,8 @@ for (const filePath of htmlFiles) {
 }
 
 const requiredFiles = [
+  "public/records/index.html",
+  "public/records/al-anbagi/index.html",
   "public/audit/section-01-executive-summary.html",
   "public/audit.html",
   "public/methodology.html",
@@ -492,6 +494,8 @@ const generatedSectionFiles = fs
   .filter((name) => /^section-\d+.*\.html$/.test(name));
 const modeledSections = publication.sections.filter((section) => /^Section \d+$/.test(section.id));
 const expectedHtmlFiles = new Set([
+  "public/records/index.html",
+  "public/records/al-anbagi/index.html",
   "public/index.html",
   "public/press.html",
   ...publication.pages.map((page) => `public/${page.url.replace(/^\//, "")}`),

@@ -1,7 +1,7 @@
 const { absoluteUrl } = require("../renderers/shared");
 
 function buildSitemap(outputs) {
-  const urls = ["/", "/press.html", ...outputs.filter((item) => item.endsWith(".html"))];
+  const urls = ["/", "/press.html", ...outputs.filter((item) => item.endsWith(".html")), "/records/", "/records/al-anbagi/"];
   const uniqueUrls = [...new Set(urls)];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${uniqueUrls
     .map((url) => `  <url><loc>${absoluteUrl(url === "/index.html" ? "/" : url)}</loc></url>`)
