@@ -93,3 +93,5 @@ a:has(>.ui-icon),#find-title:has(>.ui-icon){display:inline-flex;align-items:cent
 .report-entries>li{padding:.85rem 1rem .6rem;margin:.65rem 0;background:var(--white);border:1px solid var(--rule);border-radius:.45rem;scroll-margin-top:.8rem}
 .report-entries>li:target{outline:2px solid var(--deep)}
 @media(max-width:690px){.archive-hero,.dossier-head{grid-template-columns:minmax(0,1fr)}.dossier-entries>li{grid-template-columns:minmax(0,1fr);gap:.6rem}.dossier-entries>li>time span{display:inline;margin-left:.3rem}}
+
+.dossier h1{font-size:clamp(2.45rem,5.2vw,4.35rem);text-wrap:balance}.dossier h1 span{white-space:nowrap}
