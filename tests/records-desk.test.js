@@ -42,3 +42,39 @@ test("download records retain canonical sources and exact local bytes", () => {
     assert.ok(csv.includes(r.sha256));
   }
 });
+
+test("active deployment contains only the records library, with an exact legacy rollback", () => {
+  const repo = path.join(__dirname, "..");
+  const dir = path.join(repo, "records-site");
+  const config = fs.readFileSync(path.join(repo, "wrangler.toml"), "utf8");
+  assert.match(config, /directory = "\.\/records-site"/);
+  assert.match(config, /not_found_handling = "404-page"/);
+  const read = (p) => fs.readFileSync(path.join(dir, p), "utf8");
+  assert.match(read("index.html"), /<h1>Read the record\.<\/h1>/);
+  assert.match(read("index.html"), /href="\/records\/al-anbagi\/"/);
+  assert.equal(read("index.html"), read("records/index.html"));
+  assert.match(read("corrections/index.html"), /mailto:corrections@thecitizenaudit.org/);
+  assert.match(read("404.html"), /content="noindex"/);
+  for (const legacy of ["audits.html", "charter.html", "audit/index.html", "downloads/the-citizen-audit-v1.0.pdf", "data", "articles", "support.html"]) {
+    assert.ok(!fs.existsSync(path.join(dir, legacy)), legacy);
+  }
+  const caseHtml = read("records/al-anbagi/index.html");
+  assert.ok(caseHtml.indexOf('id="case-records"') < caseHtml.indexOf('id="reporting"'));
+  assert.doesNotMatch(caseHtml, /href="\/(?:audits|constitution|challenge)\.html"/);
+  const { records } = JSON.parse(read("records/catalog.json"));
+  const csv = read("records/catalog.csv");
+  const files = records.filter((r) => r.file);
+  assert.equal(files.length, 4);
+  for (const r of files) {
+    assert.ok(caseHtml.includes(`href="${r.file}" download`));
+    const blob = fs.readFileSync(path.join(dir, r.file.slice(1)));
+    assert.equal(createHash("sha256").update(blob).digest("hex"), r.sha256);
+    assert.equal(blob.length, r.bytes);
+    assert.ok(csv.includes(r.sha256));
+    const old = path.join(root, r.file.slice(1));
+    if (fs.existsSync(old)) assert.deepEqual(blob, fs.readFileSync(old));
+  }
+  assert.deepEqual([...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]), [
+    "https://thecitizenaudit.org/", "https://thecitizenaudit.org/records/al-anbagi/", "https://thecitizenaudit.org/corrections/"
+  ]);
+});
