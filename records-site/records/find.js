@@ -59,4 +59,6 @@
   });
   clear();
   finder.hidden = false;
+  const shortcut = lookup("find-shortcut");
+  if (shortcut) shortcut.hidden = false;
 })();

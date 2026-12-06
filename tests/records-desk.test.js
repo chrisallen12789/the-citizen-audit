@@ -134,3 +134,17 @@ test("case finder requires an exact ECF number and combines filters", () => {
   ids["record-reset"].listeners.click();
   assert.equal(result.textContent, "3 records shown");
 });
+
+test("records pages use the new independent brand and retain labeled document access", () => {
+  const dir = path.join(__dirname, "..", "records-site");
+  const read = (f) => fs.readFileSync(path.join(dir, f), "utf8");
+  for (const f of ["index.html", "records/index.html", "records/al-anbagi/index.html", "corrections/index.html"]) {
+    assert.match(read(f), /src="\/brand\/open-file.svg"[^>]*alt=""/);
+    assert.match(read(f), /id="main" tabindex="-1"/);
+  }
+  assert.equal(read("favicon.svg"), read("brand/open-file.svg"));
+  assert.match(read("records/desk.css"), /@import url\("\/brand\/tokens.css"\)/);
+  assert.match(read("records/al-anbagi/index.html"), /id="find-shortcut" hidden/);
+  assert.equal((read("records/al-anbagi/index.html").match(/class="record-type">PDF</g) || []).length, 4);
+  assert.equal((read("records/al-anbagi/index.html").match(/class="record-type">External source</g) || []).length, 3);
+});
