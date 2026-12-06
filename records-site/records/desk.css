@@ -6,3 +6,21 @@
 .feature .record-button{flex:none}
 .library-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 3rem}
 @media(max-width:620px){.feature{align-items:flex-start;flex-direction:column}.library-grid{grid-template-columns:1fr}.mast{align-items:flex-start}}
+
+/* Records library: keep identifiers readable and make the document actions easy to tap. */
+.library-hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.5rem clamp(1.5rem,5vw,4rem);align-items:end}
+.hero-reference{border-left:4px solid var(--deep);background:var(--mint);padding:1.2rem 1.35rem;border-radius:0 .45rem .45rem 0}
+.hero-reference h2{font-size:clamp(1.4rem,3vw,1.95rem)}
+.hero-reference .record-actions{margin-bottom:0}
+.hero-reference .record-actions a,.record-actions a,.mast nav a{display:inline-flex;align-items:center;min-height:44px}
+.find-section{background:var(--mint);border:1px solid var(--rule);border-radius:.55rem;padding:clamp(1rem,3vw,1.55rem);margin:1.7rem 0 .4rem}
+.find-section h2{font-size:clamp(1.45rem,4vw,1.95rem)}
+.find-inputs{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;align-items:end;gap:.65rem 1rem;margin-top:.9rem}
+.find-inputs label{display:block;color:var(--ink);font-weight:700;margin-bottom:.2rem}
+.find-inputs input,.find-inputs select,.find-inputs button{font:inherit;border:1px solid var(--muted);border-radius:.35rem;background:var(--white);color:var(--ink);min-height:44px;width:100%;padding:.45rem .65rem}
+.find-inputs button{font-weight:700;cursor:pointer}
+.find-inputs :focus-visible{outline:3px solid #a34a00;outline-offset:2px}
+#record-result,#record-empty{margin-bottom:0}
+.empty-record-section{border:0;padding:0}
+[hidden]{display:none!important}
+@media(max-width:650px){.library-hero,.find-inputs{grid-template-columns:1fr}.find-inputs button{width:auto;justify-self:start}.mast nav{gap:.1rem 1.05rem}.record-actions{gap:.3rem .9rem}}
