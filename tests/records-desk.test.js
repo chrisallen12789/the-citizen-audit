@@ -75,7 +75,7 @@ test("active deployment contains only the records library, with an exact legacy 
     if (fs.existsSync(old)) assert.deepEqual(blob, fs.readFileSync(old));
   }
   assert.deepEqual([...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]), [
-    "https://thecitizenaudit.org/", "https://thecitizenaudit.org/records/al-anbagi/", "https://thecitizenaudit.org/corrections/"
+    "https://thecitizenaudit.org/", "https://thecitizenaudit.org/records/al-anbagi/", "https://thecitizenaudit.org/corrections/", "https://thecitizenaudit.org/resources/"
   ]);
 });
 
@@ -166,4 +166,22 @@ test("Record Window and action icons keep human-readable accessible labels", () 
   }
   assert.match(read("records/al-anbagi/index.html"), /<span>Download PDF<\/span>/);
   assert.match(read("records/al-anbagi/index.html"), /<span>Open source<\/span>/);
+});
+
+test("Field File editions download directly and the publishing relationship is clear", () => {
+  const dir = path.join(__dirname, "..", "records-site");
+  const read = (name) => fs.readFileSync(path.join(dir, name));
+  for (const name of ["index.html", "records/index.html", "resources/index.html", "records/al-anbagi/index.html", "corrections/index.html"]) {
+    assert.match(read(name).toString(), /run by <a href="https:\/\/readthelastlantern\.substack\.com\/">The Last Lantern<\/a>/i);
+  }
+  assert.match(read("index.html").toString(), /href="\/resources\/">Get the Field File/);
+  const page = read("resources/index.html").toString();
+  for (const [edition, hash] of Object.entries({
+    print: "d01bec76094ed03f997b82373b6ba0e1bb40ccee18981814d4461e9fa913b7df",
+    fillable: "d012cc9a7a515c064ab6aa7404c954be4af53cc95ae5bde4ed6a807fb06da3cd"
+  })) {
+    const file = `resources/citizen-audit-field-file-${edition}.pdf`;
+    assert.ok(page.includes(`href="/${file}" download`));
+    assert.equal(createHash("sha256").update(read(file)).digest("hex"), hash);
+  }
 });
