@@ -48,3 +48,12 @@ The production deploy command is `npm run deploy`.
 Wrangler requires a `CLOUDFLARE_API_TOKEN` in non-interactive environments. Without that token, deployment verification can only confirm the live site state, not publish a new build.
 
 Status: `v1.0.0-rc1` release-candidate generation is supported on the current branch. Citation verification is complete and frozen unless QA uncovers an objective error.
+
+## Live site: public records library
+
+The deployable directory is `records-site/` (configured in `wrangler.toml`).
+The former `public/` tree is retained as a non-deployed legacy source and for
+institutional QA. Do not serve it as a fallback or copy it into the deployed
+directory. The live library publishes separately reviewed, attributable
+records and clearly labeled links. The previous deployment can be restored
+by reverting the records-library cutover commit.
