@@ -78,3 +78,20 @@ test("active deployment contains only the records library, with an exact legacy 
     "https://thecitizenaudit.org/", "https://thecitizenaudit.org/records/al-anbagi/", "https://thecitizenaudit.org/corrections/"
   ]);
 });
+
+test("case finder labels published rows and leaves all records visible without JavaScript", () => {
+  const dir = path.join(__dirname, "..", "records-site");
+  const html = fs.readFileSync(path.join(dir, "records/al-anbagi/index.html"), "utf8");
+  const home = fs.readFileSync(path.join(dir, "index.html"), "utf8");
+  assert.match(html, /id="find-records"[^>]+ hidden>/);
+  assert.match(html, /<input id="record-search" type="search"/);
+  assert.match(html, /id="record-result" role="status"/);
+  assert.match(html, /<script src="\/records\/find\.js" defer>/);
+  assert.match(home, /href="\/records\/al-anbagi\/#ca-aa-009"/);
+  const indexedRows = [...html.matchAll(/<article class="record" id="([^"]+)" data-record-kind="([^"]+)">/g)]
+    .map((match) => [match[1], match[2]]);
+  const { records } = JSON.parse(fs.readFileSync(path.join(dir, "records/catalog.json"), "utf8"));
+  const expected = records.map((r) => [r.id.toLowerCase(), r.file ? "pdf" : "link"]);
+  expected.push(["county-exhibit", "link"]);
+  assert.deepEqual(indexedRows.sort(), expected.sort());
+});
