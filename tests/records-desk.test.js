@@ -185,3 +185,25 @@ test("Field File editions download directly and the publishing relationship is c
     assert.equal(createHash("sha256").update(read(file)).digest("hex"), hash);
   }
 });
+
+test("Al-Anbagi chronology links each entry and report to an existing source", () => {
+  const dir = path.join(__dirname, "..", "records-site");
+  const html = fs.readFileSync(path.join(dir, "records/al-anbagi/index.html"), "utf8");
+  const [timeline] = html.match(/<ol class="dossier-entries">[\s\S]*?<\/ol>/);
+  const [reports] = html.match(/<ol class="report-entries">[\s\S]*?<\/ol>/);
+  const dates = [...timeline.matchAll(/<time datetime="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(dates, [...new Set(dates)].sort().reverse());
+  assert.equal(dates.length, 6);
+  assert.equal((reports.match(/readthelastlantern\.substack\.com\/p\//g) || []).length, 3);
+  for (const section of [timeline, reports]) {
+    for (const row of section.matchAll(/<li(?: [^>]+)?>[\s\S]*?<\/li>/g)) {
+      assert.match(row[0], /href="#(?:ca-aa-|county-exhibit)/);
+      for (const link of row[0].matchAll(/href="#([^"]+)"/g)) {
+        assert.ok(html.includes(`id="${link[1]}"`), link[1]);
+      }
+    }
+  }
+  const cover = "/records/al-anbagi/files/2026-12-01-ecf-09-cover.png";
+  assert.ok(html.includes(`src="${cover}"`));
+  assert.ok(fs.readFileSync(path.join(dir, cover.slice(1))).subarray(1, 4).equals(Buffer.from("PNG")));
+});
