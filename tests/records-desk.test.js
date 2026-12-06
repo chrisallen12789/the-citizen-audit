@@ -197,7 +197,7 @@ test("Al-Anbagi chronology links each entry and report to an existing source", (
   assert.equal((reports.match(/readthelastlantern\.substack\.com\/p\//g) || []).length, 3);
   for (const section of [timeline, reports]) {
     for (const row of section.matchAll(/<li(?: [^>]+)?>[\s\S]*?<\/li>/g)) {
-      assert.match(row[0], /href="#(?:ca-aa-|county-exhibit)/);
+      assert.match(row[0], /href="(?:#(?:ca-aa-|county-exhibit)|\/records\/al-anbagi\/files\/[^"#]+\.pdf#page=[1-3]")/);
       for (const link of row[0].matchAll(/href="#([^"]+)"/g)) {
         assert.ok(html.includes(`id="${link[1]}"`), link[1]);
       }
@@ -206,4 +206,19 @@ test("Al-Anbagi chronology links each entry and report to an existing source", (
   const cover = "/records/al-anbagi/files/2026-12-01-ecf-09-cover.png";
   assert.ok(html.includes(`src="${cover}"`));
   assert.ok(fs.readFileSync(path.join(dir, cover.slice(1))).subarray(1, 4).equals(Buffer.from("PNG")));
+});
+
+test("pinpoint citations open the published PDF at the correct page", () => {
+  const dir = path.join(__dirname, "..", "records-site");
+  const html = fs.readFileSync(path.join(dir, "records/al-anbagi/index.html"), "utf8");
+  const hrefs = [...html.matchAll(/href="(\/records\/al-anbagi\/files\/[^"#]+\.pdf)#page=(\d+)"/g)];
+  const pairs = new Set(hrefs.map(([, href, page]) => `${path.basename(href)}:${page}`));
+  assert.deepEqual([...pairs].sort(), [
+    "2026-11-25-ecf-07-order.pdf:1", "2026-12-01-ecf-09-opinion.pdf:1",
+    "2026-12-01-ecf-09-opinion.pdf:2", "2026-12-01-ecf-09-opinion.pdf:3"
+  ]);
+  for (const [, href] of hrefs) assert.ok(fs.existsSync(path.join(dir, href.slice(1))));
+  assert.match(html, /what the judge ordered · ECF 9, p\. 3/);
+  assert.match(html, /bond-hearing quotes · ECF 9, p\. 2/);
+  assert.match(html, /id="not-here"[^>]*>[\s\S]*?Listed, no copy here[\s\S]*?Not verified here/);
 });
