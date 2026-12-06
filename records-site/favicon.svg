@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Open File mark">
-<rect width="48" height="48" rx="9" fill="#244BC9"/>
-<path d="M12 37V11h17l7 7v19zM29 11v7h7M17 23h14M17 28h14M17 33h8" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M6 26h10v5H6z" fill="#FFB84D"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="76" viewBox="0 0 76 76"><path fill="#244BC9" d="M8 10h25v10H18v34h15v10H8zM66 10v54H42V54h14V20H42V10z"/><path fill="#FFB84D" d="M28 32h20v10H28z"/></svg>

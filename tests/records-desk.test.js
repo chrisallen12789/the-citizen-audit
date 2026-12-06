@@ -139,12 +139,31 @@ test("records pages use the new independent brand and retain labeled document ac
   const dir = path.join(__dirname, "..", "records-site");
   const read = (f) => fs.readFileSync(path.join(dir, f), "utf8");
   for (const f of ["index.html", "records/index.html", "records/al-anbagi/index.html", "corrections/index.html"]) {
-    assert.match(read(f), /src="\/brand\/open-file.svg"[^>]*alt=""/);
+    assert.match(read(f), /src="\/brand\/record-window.svg"[^>]*alt=""/);
     assert.match(read(f), /id="main" tabindex="-1"/);
   }
-  assert.equal(read("favicon.svg"), read("brand/open-file.svg"));
+  assert.equal(read("favicon.svg"), read("brand/record-window.svg"));
   assert.match(read("records/desk.css"), /@import url\("\/brand\/tokens.css"\)/);
   assert.match(read("records/al-anbagi/index.html"), /id="find-shortcut" hidden/);
   assert.equal((read("records/al-anbagi/index.html").match(/class="record-type">PDF</g) || []).length, 4);
   assert.equal((read("records/al-anbagi/index.html").match(/class="record-type">External source</g) || []).length, 3);
+});
+
+test("Record Window and action icons keep human-readable accessible labels", () => {
+  const dir = path.join(__dirname, "..", "records-site");
+  const read = (f) => fs.readFileSync(path.join(dir, f), "utf8");
+  const mark = read("brand/record-window.svg");
+  assert.match(mark, /M28 32h20v10H28z/);
+  assert.equal(mark, read("favicon.svg"));
+  const pages = ["index.html", "records/index.html", "records/al-anbagi/index.html", "corrections/index.html"];
+  for (const p of pages) {
+    const html = read(p);
+    assert.match(html, /class="brand-mark" src="\/brand\/record-window.svg"[^>]*alt=""/);
+    for (const entry of html.matchAll(/<a\b[^>]*><svg class="ui-icon"[^>]*>.*?<\/svg>(.*?)<\/a>/gs)) {
+      assert.match(entry[0], /aria-hidden="true" focusable="false"/);
+      assert.match(entry[1], /^<span>[^<]+<\/span>$/);
+    }
+  }
+  assert.match(read("records/al-anbagi/index.html"), /<span>Download PDF<\/span>/);
+  assert.match(read("records/al-anbagi/index.html"), /<span>Open source<\/span>/);
 });

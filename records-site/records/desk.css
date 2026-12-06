@@ -63,3 +63,10 @@ article[id]:target{outline:2px solid var(--deep);outline-offset:2px}
 .record-type{display:inline-block;padding:.11rem .45rem;margin:.15rem 0;border:1px solid var(--rule);border-radius:.26rem;color:var(--accent-ink);background:var(--paper);font:700 .77rem/1.4 var(--code)}
 .skip{z-index:5;color:var(--deep)}
 @media(max-width:650px){.library-hero{padding-top:1.45rem}.hero-reference{padding-block:1rem}.hero-copy .lede{font-size:1.1rem}}
+
+/* Record Window controls keep the complete text label next to the symbol. */
+.ui-icon{width:1.08em;height:1.08em;flex:0 0 auto;vertical-align:-.14em;color:inherit}
+a:has(>.ui-icon),#find-title:has(>.ui-icon){display:inline-flex;align-items:center;gap:.4em}
+#find-title>.ui-icon{color:var(--deep);width:.9em;height:.9em}
+.mast nav .ui-icon{width:.98em;height:.98em}
+@media(max-width:360px){.mast nav .ui-icon{display:none}}
