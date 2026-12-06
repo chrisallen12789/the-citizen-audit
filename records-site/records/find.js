@@ -19,13 +19,16 @@
     ].join(" "))
   })));
   function apply() {
-    const terms = normalize(search.value).split(" ").filter(Boolean);
+    const query = normalize(search.value);
+    const ecfNumbers = Array.from(query.matchAll(/\becf (\d+)\b/g), (match) => String(Number(match[1])));
+    const terms = query.replace(/\becf \d+\b/g, "").split(" ").filter(Boolean);
     let count = 0;
     entries.forEach((rows, index) => {
       let sectionCount = 0;
       for (const { row, key } of rows) {
         const visible = (format.value === "all" || row.dataset.recordKind === format.value) &&
-          terms.every((term) => key.includes(term));
+          ecfNumbers.every((n) => new RegExp(`\\becf ${n}\\b`).test(key)) &&
+          terms.every((term) => /^\d+$/.test(term) ? key.split(" ").includes(term) : key.includes(term));
         row.hidden = !visible;
         if (visible) sectionCount++;
       }

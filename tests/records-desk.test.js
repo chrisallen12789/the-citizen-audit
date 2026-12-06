@@ -95,3 +95,42 @@ test("case finder labels published rows and leaves all records visible without J
   expected.push(["county-exhibit", "link"]);
   assert.deepEqual(indexedRows.sort(), expected.sort());
 });
+
+test("case finder requires an exact ECF number and combines filters", () => {
+  const live = path.join(__dirname, "..", "records-site");
+  const make = (extra = {}) => ({
+    value: "", hidden: false, textContent: "", listeners: {},
+    classList: { toggle() {} }, addEventListener(name, handler) { this.listeners[name] = handler; },
+    querySelectorAll() { return []; }, focus() {}, ...extra
+  });
+  const row = (label, kind, day) => make({ dataset: { recordKind: kind },
+    querySelectorAll(selector) { return selector === "time[datetime]" ? [{ dateTime: day }] : [{ textContent: label }]; } });
+  const order = row("ECF 7 Bond-hearing order", "pdf", "2026-11-25");
+  const other = row("ECF 57 Dismissal opinion", "pdf", "2022-01-26");
+  const link = row("Docket index", "link", "2026-12-05");
+  const section = (heading, rows) => make({ querySelector: () => ({ textContent: heading }),
+    querySelectorAll: (selector) => selector === "[data-record-kind]" ? rows : [] });
+  const ids = { "find-records":make(), "record-search":make(), "record-format":make(),
+    "record-reset":make(), "record-result":make(), "record-empty":make(),
+    "case-records":section("Al-Anbagi case records", [order, link]),
+    related:section("Separate case: Ramos-Gomez", [other]) };
+  require("node:vm").runInNewContext(fs.readFileSync(path.join(live, "records/find.js"), "utf8"), {
+    document: { getElementById: (id) => ids[id] }, window: { addEventListener() {} }
+  });
+  const search = ids["record-search"];
+  const format = ids["record-format"];
+  const result = ids["record-result"];
+  search.value = "ECF 7"; search.listeners.input();
+  assert.equal(result.textContent, "1 record shown");
+  assert.equal(order.hidden, false);
+  assert.equal(other.hidden, true);
+  search.value = "ECF 57"; search.listeners.input();
+  assert.equal(result.textContent, "1 record shown");
+  assert.equal(order.hidden, true);
+  assert.equal(other.hidden, false);
+  format.value = "link"; format.listeners.change();
+  assert.equal(result.textContent, "0 records shown");
+  assert.equal(ids["record-empty"].hidden, false);
+  ids["record-reset"].listeners.click();
+  assert.equal(result.textContent, "3 records shown");
+});
