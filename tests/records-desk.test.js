@@ -192,12 +192,13 @@ test("Al-Anbagi chronology links each entry and report to an existing source", (
   const [timeline] = html.match(/<ol class="dossier-entries">[\s\S]*?<\/ol>/);
   const [reports] = html.match(/<ol class="report-entries">[\s\S]*?<\/ol>/);
   const dates = [...timeline.matchAll(/<time datetime="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(dates, [...new Set(dates)].sort().reverse());
-  assert.equal(dates.length, 6);
-  assert.equal((reports.match(/readthelastlantern\.substack\.com\/p\//g) || []).length, 3);
+  assert.deepEqual(dates, [...dates].sort().reverse());
+  assert.deepEqual(dates, ["2026-12-14", "2026-12-13", "2026-12-08", "2026-12-08", "2026-12-07", "2026-12-01", "2026-11-25", "2026-11-12", "2026-10-11", "2026-09-15", "2026-09-13", "2026-09-02"]);
+  assert.equal((reports.match(/readthelastlantern\.substack\.com\/p\//g) || []).length, 4);
+  assert.match(timeline, /Western District · Docket entry \(ECF 11\)[\s\S]*?Government files status report with bond order attached[\s\S]*?href="#ca-aa-docket"/);
   for (const section of [timeline, reports]) {
     for (const row of section.matchAll(/<li(?: [^>]+)?>[\s\S]*?<\/li>/g)) {
-      assert.match(row[0], /href="(?:#(?:ca-aa-|county-exhibit)|\/records\/al-anbagi\/files\/[^"#]+\.pdf#page=[1-3]")/);
+      assert.match(row[0], /href="(?:#(?:ca-aa-|county-exhibit|report-dec17)|\/records\/al-anbagi\/files\/[^"#]+\.pdf#page=[1-3]")/);
       for (const link of row[0].matchAll(/href="#([^"]+)"/g)) {
         assert.ok(html.includes(`id="${link[1]}"`), link[1]);
       }
@@ -220,5 +221,5 @@ test("pinpoint citations open the published PDF at the correct page", () => {
   for (const [, href] of hrefs) assert.ok(fs.existsSync(path.join(dir, href.slice(1))));
   assert.match(html, /what the judge ordered · ECF 9, p\. 3/);
   assert.match(html, /bond-hearing quotes · ECF 9, p\. 2/);
-  assert.match(html, /id="not-here"[^>]*>[\s\S]*?Listed, no copy here[\s\S]*?Not verified here/);
+  assert.match(html, /id="not-here"[^>]*>[\s\S]*?Listed, no copy here[\s\S]*?Not independently reviewed[\s\S]*?ECF 11[\s\S]*?Exhibit A[\s\S]*?not obtained or independently reviewed either document/);
 });
