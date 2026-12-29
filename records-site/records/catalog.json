@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-29",
   "records": [
     {
       "id": "CA-AA-009",
@@ -27,7 +27,7 @@
     },
     {
       "id": "CA-AA-DOCKET",
-      "date": "2026-12-05",
+      "date": "2026-12-29",
       "title": "Federal docket index",
       "issuer": "Habeas Dockets · public mirror",
       "availability": "source link",
@@ -35,7 +35,7 @@
       "source": "https://habeasdockets.org/dockets/docket/100540/",
       "sha256": "",
       "bytes": null,
-      "note": "An index, not the underlying filings. Date shown is the check date. The mirror is not proof of current custody."
+      "note": "Public docket mirror checked Dec. 29, 2026: case completed Dec. 1; Dec. 8 status report (ECF 11) and Exhibit A (bond order) listed. Underlying filings not reviewed; not proof of current custody."
     },
     {
       "id": "CA-AA-HSI",
