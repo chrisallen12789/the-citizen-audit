@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "records": [
     {
       "id": "CA-AA-009",
@@ -27,7 +27,7 @@
     },
     {
       "id": "CA-AA-DOCKET",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "title": "Federal docket index",
       "issuer": "Habeas Dockets · public mirror",
       "availability": "source link",
@@ -35,7 +35,19 @@
       "source": "https://habeasdockets.org/dockets/docket/100540/",
       "sha256": "",
       "bytes": null,
-      "note": "Public docket mirror checked Dec. 29, 2026: case completed Dec. 1; Dec. 8 status report (ECF 11) and Exhibit A (bond order) listed. Underlying filings not reviewed; not proof of current custody."
+      "note": "Public docket mirror checked Dec. 30, 2026: case completed Dec. 1; Dec. 8 ECF 11 status report and Exhibit A (bond order) listed. Nov. 30 ECF 8 and separate clerk remark confirm receipt and retention of hearing audio; the original submission date remains unresolved. Underlying filings and audio not reviewed; not proof of current custody."
+    },
+    {
+      "id": "CA-AA-EAST-DOCKET",
+      "date": "2026-12-30",
+      "title": "Separate Al-Anbagi mandamus docket",
+      "issuer": "Eastern District of Michigan · 2:26-cv-14212 · CourtListener/RECAP",
+      "availability": "source link",
+      "file": "",
+      "source": "https://www.courtlistener.com/docket/75065992/al-anbagi-v-us-department-of-homeland-security-secretary-of/",
+      "sha256": "",
+      "bytes": null,
+      "note": "Separate Eastern District case 2:26-cv-14212, classified as a petition for mandamus under 28 U.S.C. § 1361. Filed Nov. 3; ECF 6 Notice - Other, Dec. 2; ECF 7 Stipulation and Order, Dec. 28. Docket metadata checked Dec. 30, 2026; no free copies of ECF 1, 6 or 7 available. No termination date recorded. The relief sought, order terms and immigration disposition are not established by these listings."
     },
     {
       "id": "CA-AA-HSI",
